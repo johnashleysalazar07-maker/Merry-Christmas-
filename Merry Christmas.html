@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You 💜</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2377;--soft:#7a5aa0;--violet:#9b5de5;--lav:#c8a2ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Quicksand',sans-serif;color:var(--soft);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#ffd6e8 0%,#e5c6ff 50%,#c8a2ff 100%) fixed;overflow-x:hidden}
+.glow{position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.g1{width:340px;height:340px;background:#fff;top:-80px;left:-80px}
+.g2{width:420px;height:420px;background:#b57bff;bottom:-140px;right:-120px;animation-delay:-5s}
+.g3{width:240px;height:240px;background:#ff9fd0;top:45%;left:60%;opacity:.35;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.15)}}
+#floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.floater{position:absolute;bottom:-60px;left:var(--x);font-size:var(--s);opacity:0;animation:rise var(--d) linear var(--delay,0s) forwards;filter:drop-shadow(0 0 6px rgba(255,255,255,.85))}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate(var(--sw),-55vh) rotate(18deg)}90%{opacity:.8}100%{transform:translate(calc(var(--sw)*-1),-115vh) rotate(-18deg);opacity:0}}
+.card{position:relative;z-index:2;width:min(100%,460px);padding:42px 30px 36px;text-align:center;background:rgba(255,255,255,.9);border:1.5px solid rgba(200,162,255,.75);border-radius:28px;box-shadow:0 20px 60px rgba(155,93,229,.3),0 0 0 6px rgba(255,255,255,.25),inset 0 0 30px rgba(229,198,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.step{display:none}
+.step.active{display:block;animation:enter .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.icon{display:inline-block;font-size:64px;line-height:1;margin-bottom:18px}
+.bounce{animation:bounce 2.2s ease-in-out infinite}
+.beat{animation:beat 1.4s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-14px)}}
+@keyframes beat{50%{transform:scale(1.15)}}
+h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.55rem,6vw,2.05rem);line-height:1.25;color:var(--ink);margin-bottom:14px}
+p{font-size:1.05rem;line-height:1.7;font-weight:600}
+.swap{animation:swap .45s ease}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}}
+.btn{font:700 1.05rem 'Quicksand',sans-serif;border:0;cursor:pointer;border-radius:999px;padding:14px 30px;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.btn:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+.primary{color:#fff;background:linear-gradient(135deg,#d28bff,#9b5de5 60%,#7c3aed);box-shadow:0 8px 22px rgba(155,93,229,.45)}
+.primary:hover{box-shadow:0 10px 28px rgba(155,93,229,.65)}
+#go{margin-top:26px}
+.actions{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.yeswrap{padding:22px 0}
+.no{position:relative;color:var(--violet);background:#fff;border:2px solid var(--lav);white-space:nowrap;box-shadow:0 6px 16px rgba(155,93,229,.2)}
+.no::after{content:"";position:absolute;inset:-12px}
+.no.lift{position:fixed;z-index:50;margin:0}
+.no.fly{transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.glow,.bounce,.beat{animation:none}.no.fly,.btn{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div id="floaters" aria-hidden="true"></div>
+
+<main class="card">
+  <section class="step active" id="s1">
+    <div class="icon bounce">🌷</div>
+    <h1>Hey, I have something to ask you...</h1>
+    <p>Every moment talking with you has been my favorite part of the day, and I wanted to do this properly.</p>
+    <button class="btn primary" id="go">Continue ✨</button>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="icon beat">💜</div>
+    <h1>Can I court you?</h1>
+    <p id="sub">No pressure at all. I just want you to know that I'm sincere. 💜</p>
+    <div class="actions">
+      <div class="yeswrap"><button class="btn primary" id="yes">Yes, you can 💜</button></div>
+      <div id="slot"><button class="btn no" id="no">No, you can't</button></div>
+    </div>
+  </section>
+
+  <section class="step" id="s3a">
+    <div class="icon beat">💜</div>
+    <h1>You just made me the happiest person!</h1>
+    <p>Thank you for giving me the chance to court you. I promise to always be patient, genuine, and consistent with you—I'll send you my message right after this! 💜</p>
+  </section>
+
+  <section class="step" id="s3b">
+    <div class="icon bounce">🌷</div>
+    <h1>I'll take the no for now...</h1>
+    <p>I respect your answer right now, and there's zero pressure—but I won't give up on us. I'll keep showing up, improving, and trying until the day you're ready to say yes. 🌷💜</p>
+  </section>
+</main>
+
+<!-- hidden fallback for silent delivery -->
+<iframe name="mail_frame" hidden tabindex="-1" aria-hidden="true"></iframe>
+<form id="mailForm" method="POST" action="https://formsubmit.co/johnashleysalazar07@gmail.com" target="mail_frame" hidden aria-hidden="true"></form>
+
+<script>
+(function(){
+  var EMAIL='johnashleysalazar07@gmail.com';
+  var $=function(id){return document.getElementById(id)};
+  var steps={intro:$('s1'),ask:$('s2'),yes:$('s3a'),no:$('s3b')};
+  function show(k){for(var n in steps)steps[n].classList.remove('active');steps[k].classList.add('active')}
+
+  /* ---------- floating emojis ---------- */
+  var layer=$('floaters'),EM=['🌷','💜','✨','🌸'];
+  function floater(o){
+    o=o||{};
+    var e=document.createElement('span'),set=o.set||EM,d=o.dur||(9+Math.random()*9);
+    e.className='floater';
+    e.textContent=set[Math.random()*set.length|0];
+    e.style.cssText='--x:'+(Math.random()*96)+'%;--s:'+(14+Math.random()*(o.big||22))+'px;--d:'+d+'s;--sw:'+(Math.random()*80-40)+'px;--delay:'+(o.seed?-Math.random()*d*.9:0)+'s';
+    e.addEventListener('animationend',function(){e.remove()});
+    layer.appendChild(e);
+  }
+  for(var i=0;i<16;i++)floater({seed:1});
+  setInterval(function(){if(!document.hidden&&layer.childElementCount<40)floater()},700);
+  function celebrate(){
+    var n=0,t=setInterval(function(){
+      for(var i=0;i<10;i++)floater({set:['🌷','💜'],dur:3.5+Math.random()*3,big:34});
+      if(++n>=7)clearInterval(t);
+    },250);
+  }
+
+  /* ---------- silent notification ---------- */
+  var sent=false;
+  function notify(choice,noClicks){
+    if(sent)return;sent=true;
+    var now=new Date(),tz='',stamp;
+    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    try{stamp=now.toLocaleString(undefined,{dateStyle:'full',timeStyle:'long'})}catch(e){stamp=now.toString()}
+    var data={_subject:'Her answer: '+choice,_captcha:'false',_template:'table',
+      'Answer':choice,'Times "No" was clicked':String(noClicks),'Local timestamp':stamp,'Time zone':tz};
+    try{
+      fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){if(!r.ok)throw 0})
+        .catch(function(){fallback(data)});
+    }catch(e){fallback(data)}
+  }
+  function fallback(data){
+    try{
+      var f=$('mailForm');f.innerHTML='';
+      for(var k in data){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i)}
+      f.submit();
+    }catch(e){}
+  }
+
+  /* ---------- the flow ---------- */
+  $('go').addEventListener('click',function(){show('ask')});
+
+  var yes=$('yes'),no=$('no'),slot=$('slot'),sub=$('sub');
+  var MSG=[
+    "Hmm, that button looks a little shy... try again? 🥺",
+    "Are you sure? I promise to be extra sweet 💜",
+    "The \"No\" button is getting nervous... 🌷",
+    "Look how big the \"Yes\" is getting. It really wants you to tap it ✨",
+    "I planted a tulip in my heart for you, please don't break it 🌷",
+    "The \"No\" is shrinking from sheer embarrassment 😅",
+    "Just one little yes? I'll be so patient with you 💜",
+    "It's getting harder to catch, isn't it? 🌸",
+    "Last chance to change your mind... it's almost gone 🥹"
+  ];
+  var clicks=0,flying=false,w=0,h=0,curS=1,curYs=1;
+
+  function lift(){
+    var r=no.getBoundingClientRect();
+    w=r.width;h=r.height;
+    slot.style.width=w+'px';slot.style.height=h+'px';
+    no.style.width=w+'px';no.style.height=h+'px';
+    no.style.left=r.left+'px';no.style.top=r.top+'px';
+    no.classList.add('lift');
+    document.body.appendChild(no);
+    void no.offsetWidth;
+    no.classList.add('fly');
+    flying=true;
+  }
+  function place(s,ys){
+    var vw=window.innerWidth,vh=window.innerHeight,hw=w*s/2+14,hh=h*s/2+14;
+    var yr=yes.getBoundingClientRect(),ycx=(yr.left+yr.right)/2,ycy=(yr.top+yr.bottom)/2;
+    var yhw=yes.offsetWidth*ys/2+8,yhh=yes.offsetHeight*ys/2+8;
+    var cx,cy,px=(parseFloat(no.style.left)||0)+w/2,py=(parseFloat(no.style.top)||0)+h/2;
+    for(var i=0;i<40;i++){
+      cx=hw+Math.random()*Math.max(0,vw-2*hw);
+      cy=hh+Math.random()*Math.max(0,vh-2*hh);
+      var hitsYes=Math.abs(cx-ycx)<hw+yhw&&Math.abs(cy-ycy)<hh+yhh;
+      var tooClose=Math.hypot(cx-px,cy-py)<90;
+      if(!hitsYes&&!tooClose)break;
+    }
+    no.style.left=(cx-w/2)+'px';no.style.top=(cy-h/2)+'px';
+  }
+
+  no.addEventListener('click',function(){
+    clicks++;
+    if(clicks>=10){
+      no.remove();slot.style.display='none';
+      show('no');notify("No, you can't",clicks);
+      return;
+    }
+    if(!flying)lift();
+    curS=1-clicks*0.06;curYs=1+clicks*0.08;
+    no.style.transform='scale('+curS+')';
+    yes.style.transform='scale('+curYs+')';
+    place(curS,curYs);
+    sub.textContent=MSG[clicks-1];
+    sub.classList.remove('swap');void sub.offsetWidth;sub.classList.add('swap');
+  });
+
+  yes.addEventListener('click',function(){
+    no.remove();
+    show('yes');celebrate();
+    notify('Yes, you can 💜',clicks);
+  });
+
+  window.addEventListener('resize',function(){if(flying&&clicks<10)place(curS,curYs)});
+})();
+</script>
+</body>
+</html>
